@@ -13,6 +13,21 @@ ingsput = '\033[43;1;35m'
 
 print(f"{red}Welcome {yellow}To My {blue}Tools\n{reset}")
 
+def ask():
+	while True:
+		answ = input(f"{ingsput}Save file ? y/n : {reset}")
+		if answ == "y":
+			save_file()
+			print('File saved')
+			break
+		elif answ == "n":
+			print('Unsaved')
+			break
+		else:
+			print('Please enter valid input')
+		
+
+
 def save_file():
 	try:
 		with open('result.txt', 'a') as f:
@@ -29,15 +44,20 @@ try:
 			with open(path, 'r') as f:
 				content = f.readlines()
 				if color == 1:
-					print(f'\n{grey}{content}\n')
+					print(f'\n{grey}{content}{reset}\n')
+					ask()
 				elif color == 2:
-					print(f'\n{red}{content}\n')
+					print(f'\n{red}{content}{reset}\n')
+					ask()
 				elif color == 3:
-					print(f'\n{green}{content}\n')
+					print(f'\n{green}{content}{reset}\n')
+					ask()
 				elif color == 4:
-					print(f'\n{yellow}{content}\n')
+					print(f'\n{yellow}{content}{reset}\n')
+					ask()
 				elif color == 5:
-					print(f'\n{blue}{content}\n')
+					print(f'\n{blue}{content}{reset}\n')
+					ask()
 				else:
 					print(f'\n{red}Color did not exist\n')
 					x = input('Save file ? y/n :')
