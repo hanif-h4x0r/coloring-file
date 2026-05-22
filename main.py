@@ -9,7 +9,7 @@ yellow = '\033[1;33m'
 blue = '\033[1;34m'
 reset = '\033[0m'
 
-ingsput = '\033[3;35m'
+ingsput = '\033[43;1;35m'
 
 print(f"{red}Welcome {yellow}To My {blue}Tools\n{reset}")
 
@@ -30,12 +30,6 @@ try:
 				content = f.readlines()
 				if color == 1:
 					print(f'\n{grey}{content}\n')
-					x = input('Save file ? y/n :')
-					if x == 'y':
-						save_file()
-						print('File Saved')
-					elif x == 'n':
-						break
 				elif color == 2:
 					print(f'\n{red}{content}\n')
 				elif color == 3:
@@ -46,6 +40,12 @@ try:
 					print(f'\n{blue}{content}\n')
 				else:
 					print(f'\n{red}Color did not exist\n')
+					x = input('Save file ? y/n :')
+					if x == 'y':
+						save_file()
+						print('File Saved')
+					elif x == 'n':
+						break
 		except FileNotFoundError:
 			print(f'{red}File not found{reset}')
 except KeyboardInterrupt:
