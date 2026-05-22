@@ -13,6 +13,13 @@ ingsput = '\033[3;35m'
 
 print(f"{red}Welcome {yellow}To My {blue}Tools\n{reset}")
 
+def save_file():
+	try:
+		with open('result.txt', 'a') as f:
+			f.write(str(content))
+	except FileNotFoundError:
+		return('File Not Found')
+
 try:
 	while True:
 		path = input(f'{ingsput} Enter your file : {reset}')
@@ -23,6 +30,12 @@ try:
 				content = f.readlines()
 				if color == 1:
 					print(f'\n{grey}{content}\n')
+					x = input('Save file ? y/n :')
+					if x == 'y':
+						save_file()
+						print('File Saved')
+					elif x == 'n':
+						break
 				elif color == 2:
 					print(f'\n{red}{content}\n')
 				elif color == 3:

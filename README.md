@@ -1,1 +1,1 @@
-# coloring-file
+> COLORING FILE
